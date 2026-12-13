@@ -1030,3 +1030,11 @@ git commit -m "feat: piezas de ejemplo con marca ficticia"
 - Las 17 pruebas y los tipos pasan con las dependencias reales.
 - Las 30 piezas se revisaron con las tres combinaciones tipográficas.
 - La persona vio los ejemplos y los aprobó antes de comenzar el plan 2.
+
+## Cambios durante la ejecución
+
+- **Versiones:** `npm audit` reportó fallas conocidas en `zod` 3.25.76 y en `fflate`, que llega con `satori` 0.41.0. Se usan `zod` 4.6.7 y `satori` 0.65.0.
+- **Márgenes:** satori 0.65.0 suma los márgenes al ancho de cada caja y las piezas se salían del lienzo. `caja()` fija ahora `boxSizing: "border-box"`.
+- **Detección:** `render.ts` comprueba que ningún bloque salga del lienzo. Sin la corrección anterior, 5 de las 17 pruebas fallan.
+
+El código de referencia es el del repositorio; los bloques de este plan muestran la versión inicial.

@@ -25,19 +25,22 @@ const ESCALAS = [1, 0.95, 0.9, 0.85, 0.8, 0.75];
 
 async function dibujar(plantilla: Plantilla, contexto: Contexto) {
   const altos = new Map<string, number>();
+  const { w, h } = contexto.formato;
+  let dentro = true; // ningún bloque puede salirse del lienzo
   const arbol = plantilla.arbol(contexto) as unknown as Parameters<typeof satori>[0];
   const svg = await satori(arbol, {
-    width: contexto.formato.w,
-    height: contexto.formato.h,
+    width: w,
+    height: h,
     fonts: cargarFuentes(contexto.marca.tipografia),
     onNodeDetected: (nodo) => {
       if (nodo.key === ZONA || nodo.key === CONTENIDO) altos.set(String(nodo.key), nodo.height);
+      if (nodo.left < -1 || nodo.top < -1 || nodo.left + nodo.width > w + 1 || nodo.top + nodo.height > h + 1) dentro = false;
     },
   });
   const zona = altos.get(ZONA);
   const contenido = altos.get(CONTENIDO);
   if (zona === undefined || contenido === undefined) throw new Error("La plantilla no tiene bloques medibles.");
-  return { svg, cabe: contenido <= zona + 1 };
+  return { svg, cabe: dentro && contenido <= zona + 1 };
 }
 
 function avisosDeColor({ colores }: Marca, contenido: Contenido): Aviso[] {

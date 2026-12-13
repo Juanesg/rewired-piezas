@@ -25,7 +25,7 @@ export function caja(estilo: Estilo, hijos: (Nodo | null)[] = [], key?: string):
   return {
     type: "div",
     key,
-    props: { style: { display: "flex", ...estilo }, children: hijos.filter((h) => h !== null) },
+    props: { style: { display: "flex", boxSizing: "border-box", ...estilo }, children: hijos.filter((h) => h !== null) },
   };
 }
 
