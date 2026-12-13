@@ -78,7 +78,8 @@ export async function renderizar(pedido: Pedido, id: FormatoId): Promise<Pieza> 
     avisos.push({ tipo: "texto_no_cabe", mensaje: "El texto no cabe en este formato. Acórtalo un poco." });
   }
 
-  const crudo = new Resvg(intento.svg, { fitTo: { mode: "width", value: formato.w } }).render().asPng();
+  // El texto ya viene convertido en trazos: buscar las fuentes del sistema solo demora.
+  const crudo = new Resvg(intento.svg, { fitTo: { mode: "width", value: formato.w }, font: { loadSystemFonts: false } }).render().asPng();
   // La paleta reduce peso, pero daña las fotos: solo se usa en piezas sin foto.
   const png = await sharp(crudo).png({ compressionLevel: 9, palette: !recorte }).toBuffer();
   return { formato: id, png, avisos, escala };
