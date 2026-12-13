@@ -1,0 +1,4 @@
+node_modules/
+salidas/
+.env*
+.DS_Store
