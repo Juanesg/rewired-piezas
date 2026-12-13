@@ -50,6 +50,16 @@ test("el encuadre decide qué parte se ve", async () => {
   expect(rojoD).toBeLessThan(50);
 });
 
+test("el punto elegido queda centrado cuando hay espacio", async () => {
+  // Punto blanco en x = 300 de una foto negra de 400 x 100.
+  const negra = await lisa(400, 100, "#000000").png().toBuffer();
+  const punto = await lisa(20, 100, "#ffffff").png().toBuffer();
+  const foto = await validarImagen(await sharp(negra).composite([{ input: punto, left: 290, top: 0 }]).png().toBuffer());
+  const { lista } = await recortar(foto, { w: 100, h: 100 }, { x: 0.75, y: 0.5 });
+  const medio = await sharp(Buffer.from(lista.uri.split(",")[1] ?? "", "base64")).extract({ left: 45, top: 0, width: 10, height: 100 }).toBuffer();
+  expect((await sharp(medio).stats()).channels[0]?.mean).toBeGreaterThan(240);
+});
+
 test("avisa si hay que ampliar la foto", async () => {
   const foto = await validarImagen(await bicolor());
   expect((await recortar(foto, { w: 100, h: 100 })).ampliada).toBe(false);

@@ -37,7 +37,8 @@ export async function validarImagen(entrada: Buffer): Promise<Imagen> {
 }
 
 // Sin encuadre, sharp busca la zona de mayor interés. Con encuadre, manda la
-// persona: x e y van de 0 (izquierda, arriba) a 1 (derecha, abajo).
+// persona: marca el punto importante y el recorte lo deja lo más centrado posible.
+// x e y van de 0 (izquierda, arriba) a 1 (derecha, abajo).
 export async function recortar(
   imagen: Imagen,
   zona: { w: number; h: number },
@@ -48,10 +49,11 @@ export async function recortar(
   if (encuadre) {
     const w = Math.max(zona.w, Math.round(imagen.w * escala));
     const h = Math.max(zona.h, Math.round(imagen.h * escala));
-    const limitar = (n: number) => Math.min(1, Math.max(0, n));
+    const inicio = (punto: number, total: number, visible: number) =>
+      Math.round(Math.min(total - visible, Math.max(0, punto * total - visible / 2)));
     tuberia = tuberia.resize(w, h, { fit: "fill" }).extract({
-      left: Math.round((w - zona.w) * limitar(encuadre.x)),
-      top: Math.round((h - zona.h) * limitar(encuadre.y)),
+      left: inicio(encuadre.x, w, zona.w),
+      top: inicio(encuadre.y, h, zona.h),
       width: zona.w,
       height: zona.h,
     });

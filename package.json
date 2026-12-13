@@ -11,7 +11,10 @@
   "scripts": {
     "test": "vitest run",
     "tipos": "tsc --noEmit",
-    "ejemplo": "node scripts/ejemplo.ts"
+    "ejemplo": "node scripts/ejemplo.ts",
+    "construir": "vite build",
+    "start": "npm run -s construir && node src/servidor/iniciar.ts",
+    "e2e": "npm run -s construir && playwright test"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.2",
