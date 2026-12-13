@@ -243,3 +243,10 @@ export function proteger({ token, puerto }: { token: string; puerto: () => numbe
 - `npm start` abre la app y una persona llega del mensaje al ZIP sin usar más la terminal.
 - Todas las pruebas pasan y la auditoría sigue en cero.
 - La persona usó la app y la aprobó antes de comenzar el plan 3.
+
+## Cambios durante la ejecución
+
+- El encuadre ahora centra el punto elegido. Antes lo trataba como una proporción del espacio sobrante y el objeto podía quedar a un lado.
+- El contrato de la API vive en `src/servidor/contrato.ts`, compartido con la interfaz.
+- `mensajeDeError` vive en `src/interfaz/errores.ts`.
+- Las pruebas de extremo a extremo usan el Chrome instalado, en una sesión aislada.
