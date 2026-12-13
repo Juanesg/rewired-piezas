@@ -4,6 +4,11 @@
   "private": true,
   "description": "Convierte un mensaje en piezas para redes con tu marca.",
   "license": "MIT",
+  "homepage": "https://rewi.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Juanesg/rewired-piezas.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -12,6 +17,7 @@
     "test": "vitest run",
     "tipos": "tsc --noEmit",
     "ejemplo": "node scripts/ejemplo.ts",
+    "muestra": "node scripts/muestra.ts",
     "construir": "vite build",
     "start": "npm run -s construir && node src/servidor/iniciar.ts",
     "e2e": "npm run -s construir && playwright test"

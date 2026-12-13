@@ -43,7 +43,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
 legend { padding: 0 0 6px; font-weight: 700; font-size: .9rem; }
 
-.opciones { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; background: var(--superficie); border-radius: 12px; }
+.opciones { display: grid; grid-template-columns: repeat(3, auto); padding: 4px; background: var(--superficie); border-radius: 12px; }
 .opciones input { position: absolute; opacity: 0; }
 .opciones span { display: block; text-align: center; padding: 8px 4px; border-radius: 9px; font-size: .9rem; cursor: pointer; }
 .opciones input:checked + span { background: #fff; font-weight: 700; box-shadow: 0 0 0 1px var(--linea); }

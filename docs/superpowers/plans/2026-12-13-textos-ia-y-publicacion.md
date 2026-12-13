@@ -14,11 +14,15 @@
 
 Fija archivos, contratos, reglas y pruebas. El código se escribe al construir, siempre con la prueba primero. Nada de este plan se ha ejecutado todavía.
 
+## Estado: 2026-12-13
+
+Los textos con IA (tareas 1 a 3) y el paquete de npm (tarea 4) quedan para una versión futura. La primera versión pública no usa IA, no pide claves y no genera costos. Se hacen ahora las tareas 5 y 6, sin las partes de IA; la instalación es desde el repositorio.
+
 ## Alcance
 
 **Incluye:** textos con IA, tono, clave de IA, paquete instalable, licencia, README en dos idiomas, guías para la comunidad y pruebas en tres sistemas.
 
-**No incluye:** la página en rewi.ai, los módulos Leads y Seguimiento, ni el formulario de OpenAI.
+**No incluye:** la página en rewi.ai, los módulos Leads y Seguimiento.
 
 ## Global Constraints
 
@@ -149,7 +153,7 @@ crearConfiguracion(carpeta: string, entorno: NodeJS.ProcessEnv): {
 
 ### Task 5: Documentos y pruebas en tres sistemas
 
-- `LICENSE`: MIT. Titular propuesto: «Rewired». Juanes lo confirma antes de publicar.
+- `LICENSE`: MIT. Titular propuesto: «Rewired». Se confirma antes de publicar.
 - README en español e inglés: qué hace, captura, instalación paso a paso, IA opcional y su costo, qué datos salen y cuáles no, y límites conocidos.
 - `AVISOS.md`: licencias de terceros. Las fuentes usan OFL; satori y resvg, MPL-2.0; libvips, que instala sharp, LGPL-3.0. Se usan sin modificar y npm las descarga por separado. Es una lectura técnica, no un concepto legal.
 - `SECURITY.md`: reporte privado desde GitHub, sin correos personales.
@@ -171,9 +175,9 @@ crearConfiguracion(carpeta: string, entorno: NodeJS.ProcessEnv): {
 **Permiso 2: hacerlo público.** Solo con las pruebas en verde, la licencia confirmada y una última búsqueda de datos privados.
 
 - Activar reporte privado de fallas, búsqueda de claves y protección de la rama principal.
-- Publicar en npm es opcional y requiere la cuenta de Juanes: el inicio de sesión lo hace Juanes.
+- Publicar en npm es opcional y requiere que la persona responsable inicie sesión.
 
-## Lo que necesita a Juanes
+## Lo que decide la persona responsable
 
 | Cuándo | Qué |
 |---|---|

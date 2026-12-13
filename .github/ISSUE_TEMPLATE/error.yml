@@ -1,0 +1,19 @@
+name: Error · Bug
+description: Algo no funciona como debería · Something is not working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: No incluyas datos personales ni de clientes. · Please do not include personal or client data.
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Qué pasó y cómo repetirlo · What happened and how to reproduce it
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Sistema, navegador y versión de Node · System, browser and Node version
+    validations:
+      required: true

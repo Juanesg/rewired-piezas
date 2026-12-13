@@ -1,0 +1,10 @@
+name: Idea
+description: Una mejora o una plantilla nueva · An improvement or a new template
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué necesitas y para qué · What you need and why
+    validations:
+      required: true
